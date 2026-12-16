@@ -1,16 +1,18 @@
-## Hi there 👋
 
-<!--
-**ramya-sri442/ramya-sri442** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# Hi, I'm Ramya Sri 👋
 
-Here are some ideas to get you started:
+🎓 B.Tech ECE Graduate
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+💻 Aspiring Software Developer
+
+🌱 Currently focusing on Python.
+
+### Skills
+- Python
+
+### Projects
+- Sri Vaishnavula Prasadhalu
+
+### About Me
+I am interested in software development and continuously improving my programming skills.
+
