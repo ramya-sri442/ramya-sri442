@@ -1,18 +1,34 @@
 
-# Hi, I'm Ramya Sri 👋
+# Sri Vaishnavula Prasadhalu
 
-🎓 B.Tech ECE Graduate
+A Traditional Telugu Prasadam Website.
 
-💻 Aspiring Software Developer
+## About the Project
+This project is a simple web application developed to display traditional Telugu prasadam items.
 
-🌱 Currently focusing on Python.
-
-### Skills
+## Technologies Used
 - Python
+- Flask
+- HTML
+- CSS
+- JavaScript
 
-### Projects
-- Sri Vaishnavula Prasadhalu
+## Features
+- Home page displaying prasadam items.
+- Food items with images and prices.
+- Separate Food Items page.
+- Contact page.
+- Add to Cart option.
 
-### About Me
-I am interested in software development and continuously improving my programming skills.
+## My Role
+Designed and developed this website as a personal project using Python Flask and web technologies.
+
+## How to Run
+1. Install Flask:
+   pip install flask
+2. Run the application:
+   python app.py
+3. Open in browser:
+   http://127.0.0.1:5000
+
 
