@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+</head>
+<body>
+
+    <h1>My Cart</h1>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #fffaf5;
+        color: #333;
+    }
+
+    header {
+        background: white;
+        padding: 20px 7%;
+        box-shadow: 0 2px 10px #ddd;
+    }
+
+    header h2 {
+        color: #f36b21;
+    }
+
+    .cart-container {
+        max-width: 850px;
+        margin: 45px auto;
+        padding: 25px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #f36b21;
+        margin-bottom: 30px;
+    }
+
+    #cart-items > div {
+        background: white;
+        padding: 22px;
+        margin-bottom: 18px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px #ddd;
+        text-align: center;
+    }
+
+    #cart-items p {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    #cart-items button {
+        background: #f36b21;
+        color: white;
+        border: none;
+        padding: 9px 17px;
+        margin: 8px 5px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    #cart-items button:hover {
+        background: #d95712;
+    }
+
+    #cart-items hr {
+        display: none;
+    }
+
+    .total-box {
+        background: #fff0df;
+        padding: 22px;
+        text-align: center;
+        border-radius: 10px;
+        margin-top: 25px;
+    }
+
+    .total-box h2 {
+        color: #f36b21;
+    }
+
+    .back-home {
+        display: block;
+        width: fit-content;
+        margin: 25px auto;
+        background: #f36b21;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .back-home:hover {
+        background: #d95712;
+    }
+</style>
+
+    <div id="cart-items"></div>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <a href="/">Back to Home</a>
+
+    
+
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart() {
+
+    let cartItems = document.getElementById("cart-items");
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty</p>";
+    }
+
+    cart.forEach(function(item, index) {
+
+        let div = document.createElement("div");
+
+        let itemTotal = item.price * item.quantity;
+
+        div.innerHTML = `
+            <p><b>${item.name}</b></p>
+            <p>Quantity: ${item.quantity} KG</p>
+            <p>Price: ₹${item.price} per KG</p>
+            <p>Total: ₹${itemTotal}</p>
+
+            <button onclick="changeQuantity(${index}, -1)">-</button>
+            <button onclick="changeQuantity(${index}, 1)">+</button>
+            <button onclick="removeItem(${index})">Remove</button>
+
+            <hr>
+        `;
+
+        cartItems.appendChild(div);
+
+        total += itemTotal;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+}
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+}
+
+displayCart();
+</script>
+
+
+
+</body>
+</html>

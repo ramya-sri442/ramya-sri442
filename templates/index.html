@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Vaishnavula Prasadhalu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf5;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            color: #f36b21;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f36b21;
+        }
+
+        .hero {
+            background: #fff0df;
+            padding: 75px 7%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #f36b21;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            background: #f36b21;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d95713;
+        }
+
+        .hero button {
+            padding: 14px 30px;
+            font-size: 16px;
+        }
+
+        .categories {
+            padding: 45px 7%;
+            text-align: center;
+        }
+
+        .categories h2 {
+            margin-bottom: 25px;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .category {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #ddd;
+            transition: transform 0.3s;
+            padding-bottom: 20px;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .category h3 {
+            padding: 12px 10px 5px;
+            color: #f36b21;
+        }
+
+        .category p {
+            padding-bottom: 12px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .category button {
+            font-weight: bold;
+        }
+
+        #cart {
+            background: white;
+            margin: 30px 7%;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        #cart h2 {
+            color: #f36b21;
+            margin-bottom: 20px;
+        }
+
+        #cart-items p {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        #cart h3 {
+            margin-top: 20px;
+            color: #f36b21;
+        }
+
+        .remove-btn {
+            padding: 6px 12px;
+            margin-left: 10px;
+            font-size: 12px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                display: inline-block;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🍴 Sri Vaishnavula Prasadhalu</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/food">Food Items</a>
+            <a href="#cart">My Cart</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Sri Vaishnavula Prasadhalu</h1>
+        <p>Experience the Taste of Traditional Telugu Prasadham!</p>
+
+        <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+            Explore Food
+        </button>
+    </section>
+
+    <section class="categories" id="categories">
+
+        <h2>Our Traditional Food Items</h2>
+
+        <div class="category-list">
+
+            <div class="category">
+                <img src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/pulihora.jpg" alt="Pulihora">
+                <h3>Pulihora</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹800</p>
+                <button onclick="addToCart('Pulihora',800)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://images.squarespace-cdn.com/content/v1/603bc7becf34a07d765fc033/1623491478913-X3KDGOYWKUJFBZ2HSLU1/IMG_9950.JPG" alt="Chakkara Pongali">
+                <h3>Chakkara Pongali</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹1500</p>
+                <button onclick="addToCart('Chakkara Pongali',1500)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Easy_Rava_Kesari.JPG" alt="Kesari">
+                <h3>Kesari</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹1000</p>
+                <button onclick="addToCart('Kesari',1000)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_240%2Ch_240/FOOD_CATALOG/IMAGES/CMS/2024/8/2/6b265ec9-e87b-4971-abe4-7739631dcc17_d072bab2-911a-4981-9919-8ad6b7bf513d.jpeg" alt="Daddojanam">
+                <h3>Daddojanam</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹800</p>
+                <button onclick="addToCart('Daddojanam',800)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://i0.wp.com/www.chitrasfoodbook.com/wp-content/uploads/2016/07/ven-pongal-recipe-2.jpg?ssl=1&w=1200" alt="Katti Pongali">
+                <h3>Katti Pongali</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹800</p>
+                <button onclick="addToCart('Katti Pongali',800)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://i0.wp.com/cookingfromheart.com/wp-content/uploads/2018/09/Undrallu-1.jpg?resize=720%2C480&ssl=1" alt="Undrallu">
+                <h3>Undrallu</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹800</p>
+                <button onclick="addToCart('Undrallu',800)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://i0.wp.com/www.chitrasfoodbook.com/wp-content/uploads/2016/01/paal-pongal.jpg?ssl=1&w=1200" alt="Paala Pongali">
+                <h3>Paala Pongali</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹800</p>
+                <button onclick="addToCart('Paala Pongali',800)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Garelu.jpg" alt="Garelu">
+                <h3>Garelu</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹1000</p>
+                <button onclick="addToCart('Garelu',1000)">Add to Cart</button>
+            </div>
+
+            <div class="category">
+                <img src="https://images.boldsky.com/te/img/2025/07/bellamappalurecipe-1753796292.jpg" alt="Appalu">
+                <h3>Appalu</h3>
+                <p>Quantity: 1 KG</p>
+                <p>Price: ₹800</p>
+                <button onclick="addToCart('Appalu',800)">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="cart">
+        <h2>🛒 My Cart</h2>
+
+        <div id="cart-items">
+            <p>Your cart is empty</p>
+        </div>
+
+        <h3>Total: ₹<span id="total">0</span></h3>
+    </section>
+
+    <footer id="contact">
+        <p>© 2026 Sri Vaishnavula Prasadhalu. All Rights Reserved.</p>
+        <p>Traditional Taste, Devotional Touch!</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            let found = cart.find(item => item.name === name);
+
+            if (found) {
+                found.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            displayCart();
+            alert(name + " added to cart!");
+        }
+
+        function displayCart() {
+            let cartItems = document.getElementById("cart-items");
+            let total = 0;
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p>Your cart is empty</p>";
+            }
+
+            cart.forEach((item, index) => {
+                let amount = item.price * item.quantity;
+                total += amount;
+
+                cartItems.innerHTML += `
+                    <p>
+                        ${item.name} -
+                        ₹${item.price} × ${item.quantity}
+                        = ₹${amount}
+                        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                    </p>
+                `;
+            });
+
+            document.getElementById("total").innerText = total;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            displayCart();
+        }
+    </script>
+
+</body>
+</html>
